@@ -1,0 +1,64 @@
+import { ITrip } from "../../core/models/trip.models";
+import { LocalStorageUtility } from "../../core/utility/localstorage.utility";
+import { LocalStorageKeys } from "../constant/localstoragekeys.constant";
+import { ETripMember } from "../entity/trip-member.entity";
+import { ETrip } from "../entity/trip.entity";
+import { GenericResponse } from "../response/generic.response";
+
+
+export class TripController {
+    static async getAllTrips(): Promise<ETrip[]> {
+        return LocalStorageUtility.getItem(LocalStorageKeys.TRIPS) || [];
+    }
+
+    static async postTrip(trip: ITrip): Promise<GenericResponse<ETrip | null>> {
+        try {
+            const lastTripId: number = LocalStorageUtility.getLastTripId();
+            const newTripId: number = lastTripId + 1;
+
+            const newTrip: ETrip = {
+                id: newTripId,
+                name: trip.name,
+                description: trip.description,
+                startDate: trip.startDate,
+                endDate: trip.endDate,
+            };
+
+            const trips: ETrip[] = await this.getAllTrips();
+            trips.push(newTrip);
+
+            LocalStorageUtility.setItem(LocalStorageKeys.TRIPS, trips);
+            LocalStorageUtility.setItem(LocalStorageKeys.LASTTRIPID, newTripId);
+
+            // save members for the trip
+            const members = LocalStorageUtility.getItem<ETripMember[]>(LocalStorageKeys.MEMBERS) || [];
+            const lastMemberId: number = LocalStorageUtility.getLastMemberId();
+            let newMemberId = lastMemberId + 1;
+
+            for (const memberName of trip.members) {
+                const newMember: ETripMember = {
+                    id: newMemberId++,
+                    name: memberName,
+                    tripId: newTripId,
+                };
+                members.push(newMember);
+            }
+            LocalStorageUtility.setItem(LocalStorageKeys.MEMBERS, members);
+            LocalStorageUtility.setItem(LocalStorageKeys.LASTMEMBERID, newMemberId - 1);
+
+            return {
+                success: true,
+                message: "Trip created successfully.",
+                data: newTrip,
+            };
+        } catch (error) {
+            console.error("Error posting trip:", error);
+            return {
+                success: false,
+                message: error instanceof Error ? error.message : "Failed to create trip.",
+                data: null,
+            };
+        }
+    }
+
+}

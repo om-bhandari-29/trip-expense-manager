@@ -5,6 +5,10 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { IonBackButton, IonButton, IonButtons, IonContent, IonDatetime, IonDatetimeButton, IonHeader, IonIcon, IonInput, IonLabel, IonModal, IonTitle, IonToolbar } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { addOutline, calendarOutline, closeOutline, trashOutline } from 'ionicons/icons';
+import { TripController } from '../../../backend/controller/trip.controller';
+import { ITrip } from '../../../core/models/trip.models';
+import { GenericResponse } from '../../../backend/response/generic.response';
+import { ETrip } from '../../../backend/entity/trip.entity';
 
 @Component({
   selector: 'app-trip-upsert',
@@ -78,5 +82,26 @@ export class TripUpsertPage implements AfterViewInit {
 
   removePerson(index: number): void {
     this.members.update((list) => list.filter((_, i) => i !== index));
+  }
+
+  public submitTripForm(): void {
+    console.log('Trip Form Submitted:', this.tripForm.value);
+    console.log('Members:', this.members());
+
+    const tripData: ITrip = {
+      name: this.tripForm.controls.name.value || '',
+      startDate: this.tripForm.controls.startDate.value || '',
+      endDate: this.tripForm.controls.endDate.value || '',
+      description: '',
+      members: this.members() || [],
+    };
+
+    TripController.postTrip(tripData).then((res: GenericResponse<ETrip | null>) => {
+      if (res.success) {
+        console.log('Trip saved successfully!');
+      } else {
+        console.error('Failed to save trip:', res.message);
+      }
+    });
   }
 }

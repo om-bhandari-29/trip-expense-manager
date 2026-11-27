@@ -35,12 +35,12 @@
             <ion-label>
               <h2 class="mb-1.5 text-base font-bold text-slate-950">{{ trip.name }}</h2>
               <p class="text-sm text-slate-500">
-                @if (trip.startDate) {
+                <!-- @if (trip.startDate) {
                   {{ trip.startDate | date: 'MMM d, y' }}
                   @if (trip.endDate) { – {{ trip.endDate | date: 'MMM d, y' }} }
                 } @else {
                   Created {{ trip.createdAt | date: 'MMM d, y' }}
-                }
+                } -->
               </p>
             </ion-label>
             <ion-note slot="end" class="text-sm font-bold text-indigo-600">₹</ion-note>
