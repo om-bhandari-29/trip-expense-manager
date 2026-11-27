@@ -1,7 +1,6 @@
 export interface Trip {
   id: string;
   name: string;
-  currency: string;
   createdAt: string;
   updatedAt: string;
   startDate?: string;
@@ -52,7 +51,7 @@ export interface Settlement {
   updatedAt: string;
 }
 
-export type NewTrip = Pick<Trip, 'name' | 'currency' | 'startDate' | 'endDate'>;
+export type NewTrip = Pick<Trip, 'name' | 'startDate' | 'endDate'>;
 export type NewMember = Pick<Member, 'tripId' | 'name'>;
 export type NewExpense = Pick<Expense, 'tripId' | 'description' | 'amountMinor' | 'paidByMemberId' | 'date' | 'category' | 'splitType' | 'splits'>;
 export type NewSettlement = Pick<Settlement, 'tripId' | 'fromMemberId' | 'toMemberId' | 'amountMinor' | 'date' | 'note'>;

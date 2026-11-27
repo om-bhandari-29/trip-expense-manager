@@ -23,7 +23,7 @@ describe('Db', () => {
   });
 
   it('persists related records and deletes them with their trip', async () => {
-    const trip = await db.createTrip({ name: 'Goa', currency: 'INR' });
+    const trip = await db.createTrip({ name: 'Goa' });
     const member = await db.createMember({ tripId: trip.id, name: 'Asha' });
     const expense = await db.createExpense({
       tripId: trip.id,
@@ -47,7 +47,7 @@ describe('Db', () => {
   });
 
   it('rejects non-integer money values', async () => {
-    const trip = await db.createTrip({ name: 'Goa', currency: 'INR' });
+    const trip = await db.createTrip({ name: 'Goa' });
     const member = await db.createMember({ tripId: trip.id, name: 'Asha' });
 
     await expect(
