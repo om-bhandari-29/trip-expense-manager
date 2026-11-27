@@ -1,57 +1,70 @@
-<ion-header [translucent]="true" class="ion-no-border">
-  <ion-toolbar class="px-5">
-    <ion-title class="p-0 text-base font-semibold tracking-tight">Trips</ion-title>
+<ion-header class="ion-no-border">
+  <ion-toolbar class="px-2 [--background:#245F73] [--color:#fff]">
+    <ion-title class="p-0 text-base font-semibold tracking-tight text-white">Trips</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="[--background:#f4f8f9]">
   <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Trips</ion-title>
+    <ion-toolbar class="[--background:#f4f8f9]">
+      <ion-title size="large" class="text-slate-950">Trips</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <main class="mx-auto max-w-2xl px-5 pb-12 pt-10">
-    <section class="mx-1 mb-7 mt-4" aria-labelledby="trips-heading">
-      <p class="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">Trip expense manager</p>
-      <h1 id="trips-heading" class="m-0 text-4xl font-bold tracking-tight text-slate-950">Your trips</h1>
-      @if (!isLoading()) {
-        <p class="mb-0 mt-2 text-sm text-slate-500">{{ trips().length }} {{ trips().length === 1 ? 'trip' : 'trips' }}</p>
-      }
-    </section>
-
+  <main class="mx-auto max-w-2xl p-4">
     @if (isLoading()) {
-      <div class="mt-[12vh] grid justify-items-center p-8 text-center text-slate-500" role="status">Loading your trips…</div>
+    <div class="mt-[12vh] grid justify-items-center p-8 text-center text-slate-500" role="status">
+      Loading your trips…
+    </div>
     } @else if (trips().length === 0) {
-      <section class="mt-[12vh] grid justify-items-center rounded-2xl border border-dashed border-slate-300 p-8 text-center" aria-labelledby="empty-heading">
-        <span class="mb-4 grid size-11 place-items-center rounded-xl bg-indigo-600 text-xl text-white" aria-hidden="true">✦</span>
-        <h2 id="empty-heading" class="m-0 text-lg font-bold text-slate-950">No trips yet</h2>
-        <p class="mb-0 mt-2 max-w-[260px] text-sm leading-6 text-slate-500">Create your first trip to start tracking shared expenses.</p>
-      </section>
+    <section
+      class="mt-[12vh] grid justify-items-center rounded-lg border border-dashed border-[#e2edef] bg-white p-8 text-center shadow-sm"
+      aria-labelledby="empty-heading"
+    >
+      <span
+        class="mb-4 grid size-11 place-items-center rounded-lg bg-[#eef6f8] text-xl text-[#245F73]"
+        aria-hidden="true"
+        >✦</span
+      >
+      <h2 id="empty-heading" class="m-0 text-lg font-bold text-slate-950">No trips yet</h2>
+      <p class="mb-0 mt-2 max-w-[260px] text-sm leading-6 text-slate-500">
+        Create your first trip to start tracking shared expenses.
+      </p>
+    </section>
     } @else {
-      <ion-list class="overflow-hidden rounded-2xl p-0" lines="none" aria-label="Your trips">
-        @for (trip of trips(); track trip.id) {
-          <ion-item class="min-h-20 [--background:#fff] [--border-color:#e2e8f0] [--inner-padding-end:10px] [--padding-end:14px] [--padding-start:18px]">
-            <ion-label>
-              <h2 class="mb-1.5 text-base font-bold text-slate-950">{{ trip.name }}</h2>
-              <p class="text-sm text-slate-500">
-                <!-- @if (trip.startDate) {
-                  {{ trip.startDate | date: 'MMM d, y' }}
-                  @if (trip.endDate) { – {{ trip.endDate | date: 'MMM d, y' }} }
-                } @else {
-                  Created {{ trip.createdAt | date: 'MMM d, y' }}
-                } -->
-              </p>
-            </ion-label>
-            <ion-note slot="end" class="text-sm font-bold text-indigo-600">₹</ion-note>
-          </ion-item>
-        }
-      </ion-list>
+    <div class="grid grid-cols-2 gap-4" aria-label="Your trips">
+      @for (trip of trips(); track trip.id) {
+      <article
+        class="overflow-hidden rounded-lg border border-[#e2edef] bg-white shadow-sm transition hover:shadow-md"
+      >
+        <img src="assets/trip-scenery.svg" alt="" class="h-24 w-full object-cover" aria-hidden="true" />
+        <div class="px-2 pb-2 pt-0.5">
+          <h2 class="!my-1 text-sm font-bold text-slate-950">{{ trip.name }}</h2>
+          <p class="m-0 text-xs text-slate-500">
+            @if (trip.startDate) {
+            {{ trip.startDate | date: 'MMM d, y' }}
+            @if (trip.endDate) { – {{ trip.endDate | date: 'MMM d, y' }} }
+            }
+          </p>
+          <div class="mt-1 flex items-center justify-between">
+            <span class="text-xs font-bold text-[#245F73]">₹ 0.00</span>
+            <ion-button size="small" fill="clear" routerLink="/trip/upsert" aria-label="Edit trip">
+              <ion-icon name="create-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+      </article>
+      }
+    </div>
     }
   </main>
 
   <ion-fab slot="fixed" horizontal="end" vertical="bottom" class="mb-2 mr-1">
-    <ion-fab-button routerLink="/trip/upsert" aria-label="Add trip" class="[--background:#4f46e5] [--background-activated:#4338ca] [--color:#fff]">
+    <ion-fab-button
+      routerLink="/trip/upsert"
+      aria-label="Add trip"
+      class="[--background:#245F73] [--background-activated:#1B4757] [--color:#fff]"
+    >
       <span class="text-2xl font-light leading-none" aria-hidden="true">+</span>
     </ion-fab-button>
   </ion-fab>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87ceeb"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="mountain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#245F73"/>
+      <stop offset="100%" stop-color="#1B4757"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="200" fill="url(#sky)"/>
+  <circle cx="320" cy="50" r="28" fill="#fde68a"/>
+  <polygon points="0,160 80,90 160,150 240,70 320,140 400,100 400,200 0,200" fill="url(#mountain)" opacity="0.9"/>
+  <polygon points="0,180 60,130 140,170 220,120 300,160 400,130 400,200 0,200" fill="#1B4757"/>
+  <rect y="180" width="400" height="20" fill="#245F73" opacity="0.6"/>
+</svg>
