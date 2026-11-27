@@ -1,13 +1,111 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>trip-upsert</ion-title>
+<ion-header class="ion-no-border">
+  <ion-toolbar class="px-2 [--background:#245F73] [--color:#fff]">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/trip" text="Trips" class="[--color:#fff]">
+      </ion-back-button>
+    </ion-buttons>
+
+    <ion-title class="text-base font-semibold tracking-tight text-white">
+      New trip
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="[--background:#f4f8f9]">
+
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">trip-upsert</ion-title>
+      <ion-title size="large">New trip</ion-title>
     </ion-toolbar>
   </ion-header>
+
+  <main class="mx-auto max-w-2xl px-5 pb-12 pt-6">
+
+    <form [formGroup]="tripForm" class="space-y-7" novalidate>
+
+      <!-- Trip Details Card -->
+      <div class="rounded-xl border border-[#e2edef] bg-white p-5 shadow-sm space-y-7">
+
+        <!-- Trip Name -->
+        <div>
+          <ion-label class="mb-2 block text-base font-bold text-slate-800">
+            Trip Name
+          </ion-label>
+
+          <ion-input formControlName="name" type="text" placeholder="Enter trip name" maxlength="80" autocomplete="off"
+            fill="solid" class="trip-form-input">
+          </ion-input>
+        </div>
+
+        <!-- Start Date -->
+        <div>
+          <ion-label class="mb-2 block text-base font-bold text-slate-800">
+            Start Date
+          </ion-label>
+
+          <div class="flex items-center justify-between border-b border-slate-400 pb-1">
+            @if (isViewReady) {
+            <ion-datetime-button datetime="start-date" class="trip-date-button">
+            </ion-datetime-button>
+            }
+
+            <ion-icon
+              name="calendar-outline"
+              class="cursor-pointer text-xl text-[#245F73]"
+              aria-label="Open start date picker"
+              role="button"
+              tabindex="0"
+              (click)="startDateModal.present()">
+            </ion-icon>
+          </div>
+
+          <ion-modal #startDateModal [keepContentsMounted]="true">
+            <ng-template>
+              <ion-datetime id="start-date" formControlName="startDate" presentation="date"
+                class="[--ion-color-primary:#245F73]">
+              </ion-datetime>
+            </ng-template>
+          </ion-modal>
+        </div>
+
+        <!-- End Date -->
+        <div>
+          <ion-label class="mb-2 block text-base font-bold text-slate-800">
+            End Date
+          </ion-label>
+
+          <div class="flex items-center justify-between border-b border-slate-400 pb-1">
+            @if (isViewReady) {
+            <ion-datetime-button datetime="end-date" class="trip-date-button">
+            </ion-datetime-button>
+            }
+
+            <ion-icon
+              name="calendar-outline"
+              class="cursor-pointer text-xl text-[#245F73]"
+              aria-label="Open end date picker"
+              role="button"
+              tabindex="0"
+              (click)="endDateModal.present()">
+            </ion-icon>
+          </div>
+
+          <ion-modal #endDateModal [keepContentsMounted]="true">
+            <ng-template>
+              <ion-datetime id="end-date" formControlName="endDate" presentation="date"
+                class="[--ion-color-primary:#245F73]">
+              </ion-datetime>
+            </ng-template>
+          </ion-modal>
+        </div>
+
+      </div>
+
+      <!-- Save Button -->
+      <ion-button expand="block" type="submit" class="h-12 font-semibold [--background:#245F73] [--border-radius:12px]">
+        Save Trip
+      </ion-button>
+
+    </form>
+  </main>
 </ion-content>

@@ -1,12 +1,14 @@
 import type { Routes } from '@angular/router';
 
+import { TripUpsertPage } from './trip/trip-upsert/trip-upsert.page';
+
 export const routes: Routes = [
   {
     path: 'trip',
     children: [
       {
         path: 'upsert',
-        loadComponent: () => import('./trip/trip-upsert/trip-upsert.page').then((m) => m.TripUpsertPage),
+        component: TripUpsertPage,
       },
       {
         path: '',
