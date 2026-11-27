@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, inject, signal } from '@angular/core';
 import type { AfterViewInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { IonBackButton, IonButton, IonButtons, IonContent, IonDatetime, IonDatetimeButton, IonHeader, IonIcon, IonInput, IonLabel, IonModal, IonTitle, IonToolbar } from '@ionic/angular';
+import { IonBackButton, IonButton, IonButtons, IonContent, IonDatetime, IonDatetimeButton, IonHeader, IonIcon, IonInput, IonLabel, IonModal, IonTitle, IonToolbar, NavController } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { addOutline, calendarOutline, closeOutline, trashOutline } from 'ionicons/icons';
 import { TripController } from '../../../backend/controller/trip.controller';
@@ -46,7 +46,9 @@ export class TripUpsertPage implements AfterViewInit {
     endDate: new FormControl<string | null>(null),
   });
 
-  constructor() {
+  constructor(
+    private navCtrl: NavController,
+  ) {
     addIcons({ addOutline, calendarOutline, closeOutline, trashOutline });
 
     this.tripForm.controls.startDate.valueChanges
@@ -99,6 +101,7 @@ export class TripUpsertPage implements AfterViewInit {
     TripController.postTrip(tripData).then((res: GenericResponse<ETrip | null>) => {
       if (res.success) {
         console.log('Trip saved successfully!');
+        this.navCtrl.pop();
       } else {
         console.error('Failed to save trip:', res.message);
       }

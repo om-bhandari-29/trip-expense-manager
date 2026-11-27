@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import type { OnInit, WritableSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IonContent, IonFab, IonFabButton, IonHeader, IonIcon, IonItem, IonLabel, IonList, IonNote, IonTitle, IonToolbar } from '@ionic/angular';
+import { IonContent, IonFab, IonFabButton, IonHeader, IonIcon, IonItem, IonLabel, IonList, IonNote, IonTitle, IonToolbar, NavController, ViewWillEnter } from '@ionic/angular';
 import { ITrip } from '../../core/models/trip.models';
 import { TripController } from '../../backend/controller/trip.controller';
 import { ETrip } from '../../backend/entity/trip.entity';
@@ -12,15 +12,23 @@ import { ETrip } from '../../backend/entity/trip.entity';
   templateUrl: 'trip.page.html',
   imports: [DatePipe, RouterLink, IonContent, IonFab, IonFabButton, IonHeader, IonTitle, IonToolbar, IonIcon],
 })
-export class TripPage implements OnInit {
+export class TripPage implements ViewWillEnter {
 
   public trips: WritableSignal<ETrip[]> = signal([]);
   public isLoading: any = signal(true);
 
-  ngOnInit() {
+  constructor(
+    private navCtrl: NavController,
+  ) { }
+
+  ionViewWillEnter(): void {
     TripController.getAllTrips().then((trips) => {
       this.trips.set(trips);
       this.isLoading.set(false);
     });
+  }
+
+  public navigateToTripUpsert() {
+    this.navCtrl.navigateForward('/trip/upsert', { animated: true, animationDirection: 'forward' });
   }
 }

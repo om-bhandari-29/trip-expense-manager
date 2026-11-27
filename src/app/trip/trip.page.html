@@ -1,6 +1,6 @@
 <ion-header class="ion-no-border">
   <ion-toolbar class="px-2 [--background:#245F73] [--color:#fff]">
-    <ion-title class="p-0 text-base font-semibold tracking-tight text-white">Trips</ion-title>
+    <ion-title class="px-2 text-md text-white">Trips</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -60,8 +60,7 @@
   </main>
 
   <ion-fab slot="fixed" horizontal="end" vertical="bottom" class="mb-2 mr-1">
-    <ion-fab-button
-      routerLink="/trip/upsert"
+    <ion-fab-button (click)="navigateToTripUpsert()"
       aria-label="Add trip"
       class="[--background:#245F73] [--background-activated:#1B4757] [--color:#fff]"
     >
