@@ -1,0 +1,96 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="px-2 [--background:#245F73] [--color:#fff]">
+    <ion-back-button slot="start" defaultHref="/trip" class="[--color:#fff]" aria-label="Go back"> </ion-back-button>
+    <ion-title class="text-base font-semibold tracking-tight text-white"> Add Expense </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="[--background:#f4f8f9]">
+  <main class="mx-auto max-w-2xl px-5 pb-12 pt-6">
+    <form [formGroup]="expenseForm" class="space-y-7" novalidate>
+      <div class="rounded-lg border border-[#e2edef] bg-white p-5 shadow-sm space-y-7">
+        <!-- Description -->
+        <div>
+          <ion-label class="mb-2 block text-base font-bold text-slate-800"> Description </ion-label>
+          <ion-input
+            formControlName="description"
+            type="text"
+            placeholder="Enter description"
+            autocomplete="off"
+            fill="solid"
+            class="trip-form-input"
+          >
+          </ion-input>
+          @if (expenseForm.controls.description.touched && expenseForm.controls.description.invalid) {
+          <p class="mb-0 mt-1.5 text-xs text-red-500">Description is required</p>
+          }
+        </div>
+
+        <!-- Amount -->
+        <div>
+          <ion-label class="mb-2 block text-base font-bold text-slate-800"> Amount </ion-label>
+          <ion-input
+            formControlName="amount"
+            type="number"
+            inputmode="decimal"
+            placeholder="Enter amount"
+            fill="solid"
+            class="trip-form-input"
+          >
+          </ion-input>
+          @if (expenseForm.controls.amount.touched && expenseForm.controls.amount.invalid) {
+          <p class="mb-0 mt-1.5 text-xs text-red-500">Enter a valid amount greater than 0</p>
+          }
+        </div>
+
+        <!-- Paid By -->
+        <div>
+          <ion-label class="mb-2 block text-base font-bold text-slate-800"> Paid By </ion-label>
+          <ion-select
+            formControlName="paidBy"
+            interface="popover"
+            placeholder="Select member"
+            fill="solid"
+            class="trip-form-input"
+          >
+            @for (member of members(); track member.id) {
+            <ion-select-option [value]="member.id">{{ member.name }}</ion-select-option>
+            }
+          </ion-select>
+          @if (expenseForm.controls.paidBy.touched && expenseForm.controls.paidBy.invalid) {
+          <p class="mb-0 mt-1.5 text-xs text-red-500">Select who paid</p>
+          }
+        </div>
+
+        <!-- Paid For -->
+        <div>
+          <ion-label class="mb-2 block text-base font-bold text-slate-800"> Paid For </ion-label>
+          <ion-select
+            formControlName="paidFor"
+            interface="action-sheet"
+            multiple="true"
+            placeholder="Select members"
+            fill="solid"
+            class="trip-form-input"
+          >
+            @for (member of members(); track member.id) {
+            <ion-select-option [value]="member.id">{{ member.name }}</ion-select-option>
+            }
+          </ion-select>
+          @if (expenseForm.controls.paidFor.touched && expenseForm.controls.paidFor.invalid) {
+          <p class="mb-0 mt-1.5 text-xs text-red-500">Select at least one member</p>
+          }
+        </div>
+      </div>
+
+      <ion-button
+        expand="block"
+        type="submit"
+        (click)="submitExpense()"
+        class="h-12 font-semibold [--background:#245F73] [--border-radius:8px]"
+      >
+        Save Expense
+      </ion-button>
+    </form>
+  </main>
+</ion-content>

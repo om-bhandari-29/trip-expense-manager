@@ -27,4 +27,8 @@ export const routes: Routes = [
     redirectTo: 'trip',
     pathMatch: 'full',
   },
+  {
+    path: 'expense-upsert',
+    loadComponent: () => import('./expense-upsert/expense-upsert.page').then((m) => m.ExpenseUpsertPage),
+  },
 ];
