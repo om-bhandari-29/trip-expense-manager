@@ -61,4 +61,34 @@ export class TripController {
         }
     }
 
+    static async getTripDetail(id: number): Promise<GenericResponse<{ trip: ETrip | null; members: ETripMember[] }>> {
+        try {
+            const trips: ETrip[] = await this.getAllTrips();
+            const trip = trips.find((t) => t.id === id) || null;
+
+            if (!trip) {
+                return {
+                    success: false,
+                    message: "Trip not found.",
+                    data: { trip: null, members: [] },
+                };
+            }
+
+            const allMembers: ETripMember[] = LocalStorageUtility.getItem(LocalStorageKeys.MEMBERS) || [];
+            const members = allMembers.filter((m) => m.tripId === id);
+
+            return {
+                success: true,
+                message: "Trip details fetched successfully.",
+                data: { trip, members },
+            };
+        } catch (error) {
+            console.error("Error fetching trip detail:", error);
+            return {
+                success: false,
+                message: error instanceof Error ? error.message : "Failed to fetch trip details.",
+                data: { trip: null, members: [] },
+            };
+        }
+    }
 }

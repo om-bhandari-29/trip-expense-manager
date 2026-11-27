@@ -35,22 +35,30 @@
     <div class="grid grid-cols-2 gap-4" aria-label="Your trips">
       @for (trip of trips(); track trip.id) {
       <article
-        class="overflow-hidden rounded-lg border border-[#e2edef] bg-white shadow-sm transition hover:shadow-md"
+        role="button"
+        tabindex="0"
+        (click)="navigateToTripDetail(trip.id)"
+        (keydown.enter)="navigateToTripDetail(trip.id)"
+        class="cursor-pointer overflow-hidden rounded-lg border border-[#e2edef] bg-white shadow-sm transition hover:shadow-md"
       >
         <img src="assets/trip-scenery.svg" alt="" class="h-24 w-full object-cover" aria-hidden="true" />
         <div class="px-2 pb-2 pt-0.5">
           <h2 class="!my-1 text-sm font-bold text-slate-950">{{ trip.name }}</h2>
           <p class="m-0 text-xs text-slate-500">
-            @if (trip.startDate) {
-            {{ trip.startDate | date: 'MMM d, y' }}
-            @if (trip.endDate) { – {{ trip.endDate | date: 'MMM d, y' }} }
-            }
+            @if (trip.startDate) { {{ trip.startDate | date: 'MMM d, y' }} @if (trip.endDate) { – {{ trip.endDate |
+            date: 'MMM d, y' }} } }
           </p>
           <div class="mt-1 flex items-center justify-between">
             <span class="text-xs font-bold text-[#245F73]">₹ 0.00</span>
-            <ion-button size="small" fill="clear" routerLink="/trip/upsert" aria-label="Edit trip">
+            <!-- <ion-button
+              size="small"
+              fill="clear"
+              routerLink="/trip/upsert"
+              aria-label="Edit trip"
+              (click)="$event.stopPropagation()"
+            >
               <ion-icon name="create-outline"></ion-icon>
-            </ion-button>
+            </ion-button> -->
           </div>
         </div>
       </article>
@@ -60,7 +68,8 @@
   </main>
 
   <ion-fab slot="fixed" horizontal="end" vertical="bottom" class="mb-2 mr-1">
-    <ion-fab-button (click)="navigateToTripUpsert()"
+    <ion-fab-button
+      (click)="navigateToTripUpsert()"
       aria-label="Add trip"
       class="[--background:#245F73] [--background-activated:#1B4757] [--color:#fff]"
     >
