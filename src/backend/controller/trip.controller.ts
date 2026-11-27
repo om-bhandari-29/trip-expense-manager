@@ -3,6 +3,7 @@ import { LocalStorageUtility } from "../../core/utility/localstorage.utility";
 import { LocalStorageKeys } from "../constant/localstoragekeys.constant";
 import { ETripMember } from "../entity/trip-member.entity";
 import { ETrip } from "../entity/trip.entity";
+import { EExpense } from "../entity/expense.entity";
 import { GenericResponse } from "../response/generic.response";
 
 
@@ -56,6 +57,41 @@ export class TripController {
             return {
                 success: false,
                 message: error instanceof Error ? error.message : "Failed to create trip.",
+                data: null,
+            };
+        }
+    }
+
+    static async postExpense(payload: Omit<EExpense, "id">): Promise<GenericResponse<EExpense | null>> {
+        try {
+            const lastExpenseId: number = LocalStorageUtility.getLastExpenseId();
+            const newExpenseId: number = lastExpenseId + 1;
+
+            const newExpense: EExpense = {
+                id: newExpenseId,
+                tripId: payload.tripId,
+                description: payload.description,
+                amount: payload.amount,
+                paidBy: payload.paidBy,
+                paidFor: payload.paidFor,
+            };
+
+            const expenses: EExpense[] = LocalStorageUtility.getItem<EExpense[]>(LocalStorageKeys.EXPENSES) || [];
+            expenses.push(newExpense);
+
+            LocalStorageUtility.setItem(LocalStorageKeys.EXPENSES, expenses);
+            LocalStorageUtility.setItem(LocalStorageKeys.LASTEXPENSEID, newExpenseId);
+
+            return {
+                success: true,
+                message: "Expense saved successfully.",
+                data: newExpense,
+            };
+        } catch (error) {
+            console.error("Error saving expense:", error);
+            return {
+                success: false,
+                message: error instanceof Error ? error.message : "Failed to save expense.",
                 data: null,
             };
         }

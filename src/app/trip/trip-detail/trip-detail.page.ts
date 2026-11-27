@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { DatePipe } from '@angular/common';
 import { Component, OnInit, signal } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { IonBackButton, IonButton, IonContent, IonFab, IonFabButton, IonHeader, IonIcon, IonTitle, IonToolbar } from '@ionic/angular';
+import { IonBackButton, IonButton, IonContent, IonFab, IonFabButton, IonHeader, IonIcon, IonTitle, IonToolbar, NavController } from '@ionic/angular';
 import { ETrip } from '../../../backend/entity/trip.entity';
 import { ETripMember } from '../../../backend/entity/trip-member.entity';
 import { TripController } from '../../../backend/controller/trip.controller';
@@ -19,7 +19,7 @@ export class TripDetailPage implements OnInit {
   trip = signal<ETrip | null>(null);
   members = signal<ETripMember[]>([]);
 
-  constructor(private route: ActivatedRoute, private router: Router) {}
+  constructor(private route: ActivatedRoute, private navCtrl: NavController) {}
 
   ngOnInit() {
     const id = Number(this.route.snapshot.queryParamMap.get('id'));
@@ -37,6 +37,10 @@ export class TripDetailPage implements OnInit {
   }
 
   addExpense() {
-    this.router.navigate(['/expense-upsert'], { queryParams: { tripId: this.trip()?.id } });
+    this.navCtrl.navigateForward('/expense-upsert', { queryParams: { tripId: this.trip()?.id } });
+  }
+
+  viewExpenseList() {
+    this.navCtrl.navigateForward('/expense-list', { queryParams: { tripId: this.trip()?.id } });
   }
 }

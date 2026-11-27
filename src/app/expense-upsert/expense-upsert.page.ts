@@ -17,6 +17,7 @@ import {
 } from '@ionic/angular';
 import { TripController } from '../../backend/controller/trip.controller';
 import { GenericResponse } from '../../backend/response/generic.response';
+import { EExpense } from '../../backend/entity/expense.entity';
 
 @Component({
   selector: 'app-expense-upsert',
@@ -39,6 +40,7 @@ import { GenericResponse } from '../../backend/response/generic.response';
 })
 export class ExpenseUpsertPage implements OnInit {
   members = signal<{ id: number; name: string }[]>([]);
+  private tripId: number | null = null;
 
   readonly expenseForm = new FormGroup({
     description: new FormControl('', {
@@ -62,6 +64,7 @@ export class ExpenseUpsertPage implements OnInit {
   ngOnInit() {
     const tripId = Number(this.route.snapshot.queryParamMap.get('tripId'));
     if (tripId) {
+      this.tripId = tripId;
       TripController.getMembersByTripId(tripId).then((res: GenericResponse<{ id: number; name: string }[]>) => {
         this.members.set(res.data);
       });
@@ -73,7 +76,21 @@ export class ExpenseUpsertPage implements OnInit {
       this.expenseForm.markAllAsTouched();
       return;
     }
-    console.log('Expense submitted:', this.expenseForm.value);
-    this.navCtrl.pop();
+    if (!this.tripId) return;
+
+    const value = this.expenseForm.value;
+    TripController.postExpense({
+      tripId: this.tripId,
+      description: value.description ?? '',
+      amount: value.amount ?? 0,
+      paidBy: value.paidBy ?? 0,
+      paidFor: value.paidFor ?? [],
+    }).then((res: GenericResponse<EExpense | null>) => {
+      if (res.success) {
+        this.navCtrl.pop();
+      } else {
+        console.error('Failed to save expense:', res.message);
+      }
+    });
   }
 }

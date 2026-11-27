@@ -21,4 +21,10 @@ export class LocalStorageUtility {
         lastMemberId = Number(lastMemberId);
         return isNaN(lastMemberId) ? 0 : lastMemberId;
     }
+
+    static getLastExpenseId(): number {
+        var lastExpenseId = this.getItem<number>(LocalStorageKeys.LASTEXPENSEID) || 0;
+        lastExpenseId = Number(lastExpenseId);
+        return isNaN(lastExpenseId) ? 0 : lastExpenseId;
+    }
 }

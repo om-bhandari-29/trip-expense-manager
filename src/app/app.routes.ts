@@ -31,4 +31,12 @@ export const routes: Routes = [
     path: 'expense-upsert',
     loadComponent: () => import('./expense-upsert/expense-upsert.page').then((m) => m.ExpenseUpsertPage),
   },
+  {
+    path: 'expense-list',
+    loadComponent: () => import('./expense-list/expense-list.page').then((m) => m.ExpenseListPage),
+  },
+  {
+    path: 'expense-summary',
+    loadComponent: () => import('./expense-list/expense-list.page').then((m) => m.ExpenseListPage),
+  },
 ];
