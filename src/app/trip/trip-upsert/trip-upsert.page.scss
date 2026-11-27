@@ -30,3 +30,19 @@
         font-size: 16px;
     }
 }
+
+ion-modal.person-dialog-modal {
+    --width: 90%;
+    --max-width: 380px;
+    --height: auto;
+    --border-radius: 16px;
+    --box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.2);
+
+    align-items: flex-start !important;
+
+    &::part(content) {
+        border-radius: 16px;
+        overflow: hidden;
+        margin-top: 12vh;
+    }
+}
