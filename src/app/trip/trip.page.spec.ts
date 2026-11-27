@@ -1,5 +1,6 @@
 import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { Db } from '../../core/services/db';
 
@@ -11,7 +12,7 @@ describe('TripPage', () => {
 
   beforeEach(async () => {
     const db = { listTrips: () => Promise.resolve([]) };
-    TestBed.configureTestingModule({ providers: [{ provide: Db, useValue: db }] });
+    TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: Db, useValue: db }] });
     fixture = TestBed.createComponent(TripPage);
     component = fixture.componentInstance;
     fixture.detectChanges();
