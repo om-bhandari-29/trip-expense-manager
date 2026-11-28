@@ -6,7 +6,7 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" class="[--background:#f4f8f9]">
-  <main class="mx-auto max-w-2xl mt-4">
+  <main class="mx-auto max-w-2xl mt-4 pb-6">
     <section>
       <div class="bg-[#6B8E23] px-4 py-2">
         <h2 class="!m-0 !text-[18px] text-white">{{ tripName() }}</h2>
@@ -41,6 +41,68 @@
           </tbody>
         </table>
       </div>
+
+      @if (groupedDebts().length) {
+      <div class="border border-[#6B8E23] border-r bg-white p-0 shadow-sm mt-10">
+        <div class="bg-[#6B8E23] px-4 py-2">
+          <h2 class="!m-0 text-[14px] font-semibold text-white">Detailed breakdown</h2>
+        </div>
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[#6B8E23] bg-slate-200/60">
+              <th class="border-r border-[#6B8E23] text-[13px] font-medium text-[#6B8E23]">From → To</th>
+              <th class="border-r border-[#6B8E23] text-[13px] font-medium text-[#6B8E23]">Amount</th>
+              <th class="text-[13px] font-medium text-[#6B8E23]">For</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (g of groupedDebts(); track g.fromName) {
+            <tr class="bg-[#6B8E23]/10 border-b border-[#6B8E23]">
+              <td colspan="3" class="px-4 py-2.5 text-[12px] font-semibold tracking-wide text-[#6B8E23] uppercase">
+                {{ g.fromName }} owes &nbsp;<span class="font-normal text-slate-400 text-xs ml-2">· Total {{ g.totalOwed | number:'1.2-2' }}</span>
+              </td>
+            </tr>
+            @for (d of g.debts; track d.expenseId) {
+            <tr class="border-b border-[#6B8E23] last:border-b-0 hover:bg-slate-50/50 transition-colors">
+              <td class="border-r border-[#6B8E23] px-4 py-2.5 text-[14px] text-slate-900">{{ d.toName }}</td>
+              <td class="border-r border-[#6B8E23] px-4 py-2.5 text-[14px] text-slate-900 text-right">{{ d.amount | number:'1.2-2' }}</td>
+              <td class="px-4 py-2.5 text-[13px] text-slate-500 italic">{{ d.description }}</td>
+            </tr>
+            }
+            }
+          </tbody>
+        </table>
+      </div>
+      }
+
+      @if (settlements().length) {
+      <div class="border border-[#6B8E23] border-r bg-white p-0 shadow-sm mt-10">
+        <div class="bg-[#6B8E23] px-4 py-2">
+          <h2 class="!m-0 text-[14px] font-semibold text-white">Settle up</h2>
+        </div>
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[#6B8E23] bg-slate-200/60">
+              <th class="border-r border-[#6B8E23] text-[13px] font-medium text-[#6B8E23]">From → To</th>
+              <th class="border-r border-[#6B8E23] text-[13px] font-medium text-[#6B8E23]">Amount</th>
+              <th class="text-[13px] font-medium text-[#6B8E23] text-right">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of settlements(); track s.fromName + s.toName) {
+            <tr class="border-b border-[#6B8E23] last:border-b-0">
+              <td class="border-r border-[#6B8E23] px-4 py-2.5 text-[14px] text-slate-900">{{ s.fromName }} → {{ s.toName }}</td>
+              <td class="border-r border-[#6B8E23] px-4 py-2.5 text-[14px] text-slate-900 text-right font-bold">{{ s.amount | number:'1.2-2' }}</td>
+              <td class="px-4 py-2.5 text-[12px] text-green-600 font-semibold text-right">Pay</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 px-4 text-[12px] text-slate-500 italic">
+        Settlement nets each person&rsquo;s balance (Spent &minus; Share) so only the minimum payments are shown above. Positive Due/Refund means owed money; negative means owed to the group.
+      </p>
+      }
     </section>
   </main>
 </ion-content>
