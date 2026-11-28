@@ -1,9 +1,11 @@
 {
-  "name": "app",
-  "short_name": "app",
+  "name": "Trip Expense Manager",
+  "short_name": "Trip Expense",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",
+  "theme_color": "#245F73",
+  "background_color": "#ffffff",
   "icons": [
     {
       "src": "icons/icon-72x72.png",
