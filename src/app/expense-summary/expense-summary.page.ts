@@ -38,6 +38,12 @@ export interface ESettlement {
   amount: number;
 }
 
+export interface EPairwise {
+  fromName: string;
+  toName: string;
+  amount: number;
+}
+
 @Component({
   selector: 'app-expense-summary',
   templateUrl: './expense-summary.page.html',
@@ -60,6 +66,8 @@ export class ExpenseSummaryPage implements OnInit {
   groupedDebts = signal<EDebtGroup[]>([]);
 
   settlements = signal<ESettlement[]>([]);
+
+  pairwiseSettlements = signal<ESettlement[]>([]);
 
   totalSpent = signal<number>(0);
 
@@ -195,5 +203,33 @@ export class ExpenseSummaryPage implements OnInit {
     }
 
     this.settlements.set(settlementList);
+
+    const pairMap = new Map<string, number>();
+    for (const d of debtList) {
+      const key = `${d.fromId}-${d.toId}`;
+      const revKey = `${d.toId}-${d.fromId}`;
+      if (pairMap.has(revKey)) {
+        const rev = pairMap.get(revKey)!;
+        if (d.amount >= rev) {
+          pairMap.set(key, Number((d.amount - rev).toFixed(2)));
+          pairMap.delete(revKey);
+        } else {
+          pairMap.set(revKey, Number((rev - d.amount).toFixed(2)));
+        }
+      } else {
+        pairMap.set(key, Number((Number(pairMap.get(key) || 0) + d.amount).toFixed(2)));
+      }
+    }
+
+    const pairwiseList: ESettlement[] = [];
+    for (const [key, amount] of pairMap.entries()) {
+      if (amount > 0) {
+        const [fromId, toId] = key.split('-').map(Number);
+        const fromName = memberMap.get(fromId) ?? String(fromId);
+        const toName = memberMap.get(toId) ?? String(toId);
+        pairwiseList.push({ fromName, toName, amount });
+      }
+    }
+    this.pairwiseSettlements.set(pairwiseList);
   }
 }

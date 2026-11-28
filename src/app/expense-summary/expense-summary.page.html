@@ -75,6 +75,32 @@
       </div>
       }
 
+      @if (pairwiseSettlements().length) {
+      <div class="border border-[#6B8E23] border-r bg-white p-0 shadow-sm mt-10">
+        <div class="bg-[#6B8E23] px-4 py-2">
+          <h2 class="!m-0 text-[14px] font-semibold text-white">Pairwise (before full netting)</h2>
+        </div>
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[#6B8E23] bg-slate-200/60">
+              <th class="border-r border-[#6B8E23] text-[13px] font-medium text-[#6B8E23]">From → To</th>
+              <th class="border-r border-[#6B8E23] text-[13px] font-medium text-[#6B8E23]">Amount</th>
+              <th class="text-[13px] font-medium text-[#6B8E23] text-right">Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of pairwiseSettlements(); track p.fromName + p.toName) {
+            <tr class="border-b border-[#6B8E23] last:border-b-0">
+              <td class="border-r border-[#6B8E23] px-4 py-2.5 text-[14px] text-slate-900">{{ p.fromName }} → {{ p.toName }}</td>
+              <td class="border-r border-[#6B8E23] px-4 py-2.5 text-[14px] text-slate-900 text-right font-bold">{{ p.amount | number:'1.2-2' }}</td>
+              <td class="px-4 py-2.5 text-[12px] text-slate-500 italic text-right">Pairwise net</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      }
+
       @if (settlements().length) {
       <div class="border border-[#6B8E23] border-r bg-white p-0 shadow-sm mt-10">
         <div class="bg-[#6B8E23] px-4 py-2">
