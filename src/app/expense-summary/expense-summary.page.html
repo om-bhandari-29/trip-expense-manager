@@ -24,14 +24,20 @@
           <tbody>
             @for (s of summary(); track s.person) {
             <tr class="border-b border-[#6B8E23] last:border-b-0">
-              <td class="border-r border-[#6B8E23] text-[16px] font-medium text-slate-950">{{ s.person }}</td>
-              <td class="border-r border-[#6B8E23] text-[16px] text-slate-950">{{ s.spent | number:'1.2-2' }}</td>
-              <td class="border-r border-[#6B8E23] text-[16px] text-slate-950">{{ s.shareBy | number:'1.2-2' }}</td>
-              <td class="text-[16px] font-bold text-right" [class.text-green-600]="s.dueRefund >= 0" [class.text-red-600]="s.dueRefund < 0">
+              <td class="border-r border-[#6B8E23] text-[17px] font-medium text-slate-950">{{ s.person }}</td>
+              <td class="border-r border-[#6B8E23] text-[17px] text-slate-950">{{ s.spent | number:'1.2-2' }}</td>
+              <td class="border-r border-[#6B8E23] text-[17px] text-slate-950">{{ s.shareBy | number:'1.2-2' }}</td>
+              <td class="text-[17px] font-bold text-right" [class.text-green-600]="s.dueRefund >= 0" [class.text-red-600]="s.dueRefund < 0">
                 {{ (s.dueRefund >= 0 ? '+' : '') }}{{ s.dueRefund | number:'1.2-2' }}
               </td>
             </tr>
             }
+            <tr class="border-t border-[#6B8E23] font-bold bg-slate-100">
+              <td class="border-r border-[#6B8E23] text-[17px] text-slate-950">Total</td>
+              <td class="border-r border-[#6B8E23] text-[17px] text-slate-950">{{ totalSpent() | number:'1.2-2' }}</td>
+              <td class="border-r border-[#6B8E23] text-[17px] text-slate-950"></td>
+              <td class="text-[17px] text-slate-950 text-right"></td>
+            </tr>
           </tbody>
         </table>
       </div>

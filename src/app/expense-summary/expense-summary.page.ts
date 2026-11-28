@@ -9,6 +9,13 @@ import { GenericResponse } from '../../backend/response/generic.response';
 import { EExpense } from '../../backend/entity/expense.entity';
 import { ETrip } from '../../backend/entity/trip.entity';
 
+export interface ESummary {
+  person: string;
+  spent: number;
+  shareBy: number;
+  dueRefund: number;
+}
+
 @Component({
   selector: 'app-expense-summary',
   templateUrl: './expense-summary.page.html',
@@ -18,16 +25,17 @@ import { ETrip } from '../../backend/entity/trip.entity';
 export class ExpenseSummaryPage implements OnInit {
   expenses = signal<EExpense[]>([]);
 
+  members = signal<{ id: number; name: string }[]>([]);
+
   tripName = signal<string>('Trip');
 
   tripDate = signal<string>('');
 
-  summary = signal<{ person: string; spent: number; shareBy: number; dueRefund: number }[]>([
-    { person: 'Alice', spent: 1200, shareBy: 800, dueRefund: 400 },
-    { person: 'Bob', spent: 500, shareBy: 700, dueRefund: -200 },
-    { person: 'Charlie', spent: 900, shareBy: 750, dueRefund: 150 },
-    { person: 'Diana', spent: 300, shareBy: 650, dueRefund: -350 },
-  ]);
+  summary = signal<ESummary[]>([]);
+
+  totalSpent = signal<number>(0);
+
+  totalToSettle = signal<number>(0);
 
   constructor(private route: ActivatedRoute) {}
 
@@ -41,7 +49,18 @@ export class ExpenseSummaryPage implements OnInit {
     const tripId = Number(this.route.snapshot.queryParamMap.get('tripId'));
     if (tripId) {
       ExpenseController.getExpensesByTripId(tripId).then((res: GenericResponse<EExpense[]>) => {
-        this.expenses.set(res.data);
+        if (res.success) {
+          this.expenses.update(() => [...res.data]);
+          this.buildSummary();
+
+          console.log('Expenses:', this.expenses());
+        }
+      });
+      TripController.getMembersByTripId(tripId).then((res: GenericResponse<{ id: number; name: string }[]>) => {
+        if (res.success) {
+          this.members.set(res.data);
+          this.buildSummary();
+        }
       });
       TripController.getAllTrips().then((trips: ETrip[]) => {
         const trip = trips.find((t) => t.id === tripId);
@@ -51,5 +70,46 @@ export class ExpenseSummaryPage implements OnInit {
         }
       });
     }
+  }
+
+  private buildSummary() {
+    if (!this.expenses().length || !this.members().length) {
+      return;
+    }
+
+    const spentMap = new Map<number, number>();
+    const shareMap = new Map<number, number>();
+
+    this.members().forEach((m) => {
+      spentMap.set(m.id, 0);
+      shareMap.set(m.id, 0);
+    });
+
+    for (const e of this.expenses()) {
+      if (spentMap.has(e.paidBy)) {
+        spentMap.set(e.paidBy, (spentMap.get(e.paidBy) || 0) + e.amount);
+      }
+      const perPerson = e.amount / e.paidFor.length;
+      for (const id of e.paidFor) {
+        if (shareMap.has(id)) {
+          shareMap.set(id, (shareMap.get(id) || 0) + perPerson);
+        }
+      }
+    }
+
+    const summary: ESummary[] = this.members().map((m) => {
+      const spent = spentMap.get(m.id) || 0;
+      const shareBy = shareMap.get(m.id) || 0;
+      return {
+        person: m.name,
+        spent,
+        shareBy,
+        dueRefund: Number((spent - shareBy).toFixed(2)),
+      };
+    });
+
+    this.summary.set(summary);
+    this.totalSpent.set(this.expenses().reduce((sum, e) => sum + e.amount, 0));
+    this.totalToSettle.set(summary.reduce((sum, s) => sum + Math.max(s.dueRefund, 0), 0));
   }
 }
