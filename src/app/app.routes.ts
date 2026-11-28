@@ -39,4 +39,8 @@ export const routes: Routes = [
     path: 'expense-summary',
     loadComponent: () => import('./expense-list/expense-list.page').then((m) => m.ExpenseListPage),
   },
+  {
+    path: 'expense-summary',
+    loadComponent: () => import('./expense-summary/expense-summary.page').then((m) => m.ExpenseSummaryPage),
+  },
 ];
