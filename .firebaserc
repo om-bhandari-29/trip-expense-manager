@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "trip-expense-manager-680f5"
-  }
+    "default": "trip-expense-manager-680f5",
+    "trip-expense-manager-680f5": "trip-expense-manager-680f5"
+  },
+  "targets": {},
+  "etags": {}
 }
