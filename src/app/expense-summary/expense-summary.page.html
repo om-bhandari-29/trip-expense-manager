@@ -1,13 +1,40 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>expense-summary</ion-title>
+<ion-header class="ion-no-border">
+  <ion-toolbar class="px-2 [--background:#245F73] [--color:#fff]">
+    <ion-back-button slot="start" defaultHref="/trip" class="[--color:#fff]" aria-label="Go back"> </ion-back-button>
+    <ion-title class="text-base font-semibold tracking-tight text-white"> Expense summary </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">expense-summary</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="[--background:#f4f8f9]">
+  <main class="mx-auto max-w-2xl mt-4">
+    <section>
+      <div class="bg-[#6B8E23] px-4 py-2">
+        <h2 class="!m-0 !text-[18px] text-white">{{ tripName() }}</h2>
+      </div>
+      <div class="border border-[#6B8E23] border-r bg-white p-0 shadow-sm">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[#6B8E23] bg-slate-200/60">
+              <th class="border-r border-[#6B8E23] text-[15px] font-medium text-[#6B8E23]">Person</th>
+              <th class="border-r border-[#6B8E23] text-[15px] font-medium text-[#6B8E23]">Spent</th>
+              <th class="border-r border-[#6B8E23] text-[15px] font-medium text-[#6B8E23]">Share by</th>
+              <th class="text-[15px] font-medium text-[#6B8E23] text-right">Due / Refund</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of summary(); track s.person) {
+            <tr class="border-b border-[#6B8E23] last:border-b-0">
+              <td class="border-r border-[#6B8E23] text-[16px] font-medium text-slate-950">{{ s.person }}</td>
+              <td class="border-r border-[#6B8E23] text-[16px] text-slate-950">{{ s.spent | number:'1.2-2' }}</td>
+              <td class="border-r border-[#6B8E23] text-[16px] text-slate-950">{{ s.shareBy | number:'1.2-2' }}</td>
+              <td class="text-[16px] font-bold text-right" [class.text-green-600]="s.dueRefund >= 0" [class.text-red-600]="s.dueRefund < 0">
+                {{ (s.dueRefund >= 0 ? '+' : '') }}{{ s.dueRefund | number:'1.2-2' }}
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
 </ion-content>

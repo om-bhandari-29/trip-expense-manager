@@ -3,7 +3,18 @@ import { DatePipe } from '@angular/common';
 import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { IonBackButton, IonButton, IonContent, IonFab, IonFabButton, IonHeader, IonIcon, IonTitle, IonToolbar, NavController } from '@ionic/angular';
+import {
+  IonBackButton,
+  IonButton,
+  IonContent,
+  IonFab,
+  IonFabButton,
+  IonHeader,
+  IonIcon,
+  IonTitle,
+  IonToolbar,
+  NavController,
+} from '@ionic/angular';
 import { ETrip } from '../../../backend/entity/trip.entity';
 import { ETripMember } from '../../../backend/entity/trip-member.entity';
 import { TripController } from '../../../backend/controller/trip.controller';
@@ -13,13 +24,29 @@ import { GenericResponse } from '../../../backend/response/generic.response';
   selector: 'app-trip-detail',
   templateUrl: './trip-detail.page.html',
   styleUrls: ['./trip-detail.page.scss'],
-  imports: [DatePipe, IonBackButton, IonButton, IonContent, IonFab, IonFabButton, IonHeader, IonIcon, IonTitle, IonToolbar, CommonModule, FormsModule],
+  imports: [
+    DatePipe,
+    IonBackButton,
+    IonButton,
+    IonContent,
+    IonFab,
+    IonFabButton,
+    IonHeader,
+    IonIcon,
+    IonTitle,
+    IonToolbar,
+    CommonModule,
+    FormsModule,
+  ],
 })
 export class TripDetailPage implements OnInit {
   trip = signal<ETrip | null>(null);
   members = signal<ETripMember[]>([]);
 
-  constructor(private route: ActivatedRoute, private navCtrl: NavController) {}
+  constructor(
+    private route: ActivatedRoute,
+    private navCtrl: NavController,
+  ) {}
 
   ngOnInit() {
     const id = Number(this.route.snapshot.queryParamMap.get('id'));
@@ -42,5 +69,9 @@ export class TripDetailPage implements OnInit {
 
   viewExpenseList() {
     this.navCtrl.navigateForward('/expense-list', { queryParams: { tripId: this.trip()?.id } });
+  }
+
+  viewExpenseSummary() {
+    this.navCtrl.navigateForward('/expense-summary', { queryParams: { tripId: this.trip()?.id } });
   }
 }
