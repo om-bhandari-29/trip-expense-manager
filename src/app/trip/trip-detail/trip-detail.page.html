@@ -29,7 +29,7 @@
             </span>
             <div>
               <p class="m-0 text-sm font-medium text-slate-950">{{ m.name }}</p>
-              <p class="m-0 text-xs font-bold text-[#245F73]">₹ 0.00</p>
+              <p class="m-0 text-xs font-bold text-[#245F73]">₹ {{ memberPaidAmount(m.id) | number:'1.2-2' }}</p>
             </div>
           </div>
           }
@@ -47,7 +47,7 @@
             <span class="text-3xl text-sky-500">Σ</span>
             <div class="flex flex-col leading-none">
               <span class="text-sm font-bold tracking-wider text-slate-950">Total expense</span>
-              <span class="text-base font-bold text-[#245F73]">₹ 0.00</span>
+              <span class="text-base font-bold text-[#245F73]">₹ {{ totalExpenses() | number:'1.2-2' }}</span>
             </div>
           </div>
           <ion-button

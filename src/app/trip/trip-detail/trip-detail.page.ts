@@ -17,7 +17,9 @@ import {
 } from '@ionic/angular';
 import { ETrip } from '../../../backend/entity/trip.entity';
 import { ETripMember } from '../../../backend/entity/trip-member.entity';
+import { EExpense } from '../../../backend/entity/expense.entity';
 import { TripController } from '../../../backend/controller/trip.controller';
+import { ExpenseController } from '../../../backend/controller/expense.controller';
 import { GenericResponse } from '../../../backend/response/generic.response';
 
 @Component({
@@ -42,6 +44,8 @@ import { GenericResponse } from '../../../backend/response/generic.response';
 export class TripDetailPage implements OnInit {
   trip = signal<ETrip | null>(null);
   members = signal<ETripMember[]>([]);
+  expenses = signal<EExpense[]>([]);
+  public totalExpenses = signal<number>(0);
 
   constructor(
     private route: ActivatedRoute,
@@ -54,6 +58,12 @@ export class TripDetailPage implements OnInit {
       TripController.getTripDetail(id).then((res: GenericResponse<{ trip: ETrip | null; members: ETripMember[] }>) => {
         this.trip.set(res.data.trip);
         this.members.set(res.data.members);
+        ExpenseController.getExpensesByTripId(id).then((expenseRes: GenericResponse<EExpense[]>) => {
+          this.expenses.set(expenseRes.data);
+          this.totalExpenses.set(
+            expenseRes.data.reduce((sum, e) => sum + e.amount, 0)
+          );
+        });
       });
     }
   }
@@ -61,6 +71,12 @@ export class TripDetailPage implements OnInit {
   avatarColor(index: number): string {
     const colors = ['#93c5fd', '#c4b5fd', '#f9a8d4', '#fdba74', '#86efac', '#67e8f9'];
     return colors[index % colors.length];
+  }
+
+  memberPaidAmount(memberId: number): number {
+    return this.expenses()
+      .filter((e) => e.paidBy === memberId)
+      .reduce((sum, e) => sum + e.amount, 0);
   }
 
   addExpense() {
