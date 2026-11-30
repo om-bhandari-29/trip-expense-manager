@@ -27,6 +27,14 @@
                 <span class="block">{{ (e.amount / e.paidFor.length) | number:'1.2-2' }} each</span>
                 }
               </div>
+              <button
+                type="button"
+                (click)="deleteExpense(e.id)"
+                class="rounded p-1 mt-2 text-slate-400 transition hover:text-red-500"
+                aria-label="Delete expense"
+              >
+                <ion-icon name="trash-outline" class="text-lg"></ion-icon>
+              </button>
             </div>
           </div>
           }

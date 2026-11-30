@@ -1,17 +1,21 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
-import { IonBackButton, IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { trashOutline } from 'ionicons/icons';
+import { IonBackButton, IonContent, IonHeader, IonIcon, IonTitle, IonToolbar } from '@ionic/angular';
 import { ExpenseController } from '../../backend/controller/expense.controller';
 import { TripController } from '../../backend/controller/trip.controller';
 import { EExpense } from '../../backend/entity/expense.entity';
 import { GenericResponse } from '../../backend/response/generic.response';
 
+addIcons({ trashOutline });
+
 @Component({
   selector: 'app-expense-list',
   templateUrl: './expense-list.page.html',
   styleUrls: ['./expense-list.page.scss'],
-  imports: [IonBackButton, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule],
+  imports: [IonBackButton, IonContent, IonHeader, IonIcon, IonTitle, IonToolbar, CommonModule],
 })
 export class ExpenseListPage implements OnInit {
   expenses = signal<EExpense[]>([]);
@@ -42,5 +46,17 @@ export class ExpenseListPage implements OnInit {
   paidForNames(ids: number[]): string {
     if (!ids?.length) return '-';
     return ids.map((id) => this.memberName(id)).join(', ');
+  }
+
+  async deleteExpense(expenseId: number) {
+    if (!window.confirm('Are you sure you want to delete this expense?')) {
+      return;
+    }
+    const res = await ExpenseController.deleteExpense(expenseId);
+    if (res.success) {
+      this.expenses.set(res.data);
+    } else {
+      alert(res.message);
+    }
   }
 }
