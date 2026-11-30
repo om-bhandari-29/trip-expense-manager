@@ -20,6 +20,7 @@ addIcons({ trashOutline });
 export class ExpenseListPage implements OnInit {
   expenses = signal<EExpense[]>([]);
   members = signal<{ id: number; name: string }[]>([]);
+  selectedMemberId = signal<number | null>(null);
 
   constructor(private route: ActivatedRoute) {}
 
@@ -35,8 +36,19 @@ export class ExpenseListPage implements OnInit {
     }
   }
 
-  total(): number {
-    return this.expenses().reduce((sum, e) => sum + e.amount, 0);
+  filteredExpenses(): EExpense[] {
+    const id = this.selectedMemberId();
+    if (id === null) return this.expenses();
+    return this.expenses().filter((e) => e.paidBy === id);
+  }
+
+  filteredTotal(): number {
+    return this.filteredExpenses().reduce((sum, e) => sum + e.amount, 0);
+  }
+
+  onMemberChange(event: Event) {
+    const val = (event.target as HTMLSelectElement).value;
+    this.selectedMemberId.set(val === '' ? null : Number(val));
   }
 
   memberName(id: number): string {

@@ -2,7 +2,18 @@
   <ion-toolbar class="px-2 [--background:#245F73] [--color:#fff]">
     <ion-back-button slot="start" defaultHref="/trip" class="[--color:#fff]" aria-label="Go back"> </ion-back-button>
     <ion-title class="text-lg font-semibold tracking-tight text-white"> Expense list </ion-title>
-    <span slot="end" class="pr-3 text-xl font-bold text-white">₹ {{ total() | number:'1.2-2' }}</span>
+    <div slot="end" class="pr-3">
+      <select
+        [value]="selectedMemberId() ?? ''"
+        (change)="onMemberChange($event)"
+        class="bg-transparent text-white border-0 border-b border-white focus:ring-0 outline-none text-sm"
+      >
+        <option value="">All members</option>
+        @for (m of members(); track m.id) {
+          <option [value]="m.id">{{ m.name }}</option>
+        }
+      </select>
+    </div>
   </ion-toolbar>
 </ion-header>
 
@@ -11,13 +22,13 @@
     <!-- Expenses -->
     <section>
       <div class="rounded-lg border border-[#e2edef] bg-white p-0 shadow-sm">
-        @if (expenses().length) {
+        @if (filteredExpenses().length) {
         <div>
           <div class="flex items-center justify-between border-b border-slate-200 px-4 py-2">
             <span class="text-sm font-bold text-[#245F73]">Total Amount</span>
-            <span class="text-base font-bold text-[#245F73]">₹ {{ total() | number:'1.2-2' }}</span>
+            <span class="text-base font-bold text-[#245F73]">₹ {{ filteredTotal() | number:'1.2-2' }}</span>
           </div>
-          @for (e of expenses(); track e.id) {
+          @for (e of filteredExpenses(); track e.id) {
           <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3 last:border-b-0">
             <div class="min-w-0">
               <p class="m-0 truncate text-base font-medium text-slate-950">{{ e.description }}</p>

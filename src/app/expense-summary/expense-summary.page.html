@@ -8,34 +8,34 @@
 <ion-content [fullscreen]="true" class="[--background:#f4f8f9]">
   <main class="mx-auto max-w-2xl mt-4 pb-6">
     <section>
-      <div class="bg-[#6B8E23] px-4 py-2">
+      <div class="bg-[#245F73] px-4 py-2">
         <h2 class="!m-0 !text-[18px] text-white">{{ tripName() }}</h2>
       </div>
-      <div class="border border-[#6B8E23] border-r bg-white p-0 shadow-sm">
+      <div class="border border-[#245F73] border-r bg-white p-0 shadow-sm">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-[#6B8E23] bg-slate-200/60">
-              <th class="border-r border-[#6B8E23] text-[15px] font-medium text-[#6B8E23]">Person</th>
-              <th class="border-r border-[#6B8E23] text-[15px] font-medium text-[#6B8E23]">Spent</th>
-              <th class="border-r border-[#6B8E23] text-[15px] font-medium text-[#6B8E23]">Share by</th>
-              <th class="text-[15px] font-medium text-[#6B8E23] text-right">Due / Refund</th>
+            <tr class="border-b border-[#245F73] bg-slate-200/60">
+              <th class="border-r border-[#245F73] text-[15px] font-medium text-[#245F73]">Person</th>
+              <th class="border-r border-[#245F73] text-[15px] font-medium text-[#245F73]">Spent</th>
+              <th class="border-r border-[#245F73] text-[15px] font-medium text-[#245F73]">Share by</th>
+              <th class="text-[15px] font-medium text-[#245F73] text-right">Due / Refund</th>
             </tr>
           </thead>
           <tbody>
             @for (s of summary(); track s.person) {
-            <tr class="border-b border-[#6B8E23] last:border-b-0">
-              <td class="border-r border-[#6B8E23] text-[17px] font-medium text-slate-950">{{ s.person }}</td>
-              <td class="border-r border-[#6B8E23] text-[17px] text-slate-950">{{ s.spent | number:'1.2-2' }}</td>
-              <td class="border-r border-[#6B8E23] text-[17px] text-slate-950">{{ s.shareBy | number:'1.2-2' }}</td>
+            <tr class="border-b border-[#245F73] last:border-b-0">
+              <td class="border-r border-[#245F73] text-[17px] font-medium text-slate-950">{{ s.person }}</td>
+              <td class="border-r border-[#245F73] text-[17px] text-slate-950">{{ s.spent | number:'1.2-2' }}</td>
+              <td class="border-r border-[#245F73] text-[17px] text-slate-950">{{ s.shareBy | number:'1.2-2' }}</td>
               <td class="text-[17px] font-bold text-right" [class.text-green-600]="s.dueRefund >= 0" [class.text-red-600]="s.dueRefund < 0">
                 {{ (s.dueRefund >= 0 ? '+' : '') }}{{ s.dueRefund | number:'1.2-2' }}
               </td>
             </tr>
             }
-            <tr class="border-t border-[#6B8E23] font-bold bg-slate-100">
-              <td class="border-r border-[#6B8E23] text-[17px] text-slate-950">Total</td>
-              <td class="border-r border-[#6B8E23] text-[17px] text-slate-950">{{ totalSpent() | number:'1.2-2' }}</td>
-              <td class="border-r border-[#6B8E23] text-[17px] text-slate-950"></td>
+            <tr class="border-t border-[#245F73] font-bold bg-slate-100">
+              <td class="border-r border-[#245F73] text-[17px] text-slate-950">Total</td>
+              <td class="border-r border-[#245F73] text-[17px] text-slate-950">{{ totalSpent() | number:'1.2-2' }}</td>
+              <td class="border-r border-[#245F73] text-[17px] text-slate-950"></td>
               <td class="text-[17px] text-slate-950 text-right"></td>
             </tr>
           </tbody>
@@ -43,29 +43,29 @@
       </div>
 
       @if (groupedDebts().length) {
-      <div class="border border-[#6B8E23] border-r bg-white p-0 shadow-sm mt-10">
-        <div class="bg-[#6B8E23] px-4 py-2">
+      <div class="border border-[#245F73] border-r bg-white p-0 shadow-sm mt-10">
+        <div class="bg-[#245F73] px-4 py-2">
           <h2 class="!m-0 text-[14px] font-semibold text-white">Detailed breakdown</h2>
         </div>
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-[#6B8E23] bg-slate-200/60">
-              <th class="border-r border-[#6B8E23] text-[13px] font-medium text-[#6B8E23]">From → To</th>
-              <th class="border-r border-[#6B8E23] text-[13px] font-medium text-[#6B8E23]">Amount</th>
-              <th class="text-[13px] font-medium text-[#6B8E23]">For</th>
+            <tr class="border-b border-[#245F73] bg-slate-200/60">
+              <th class="border-r border-[#245F73] text-[13px] font-medium text-[#245F73]">From → To</th>
+              <th class="border-r border-[#245F73] text-[13px] font-medium text-[#245F73]">Amount</th>
+              <th class="text-[13px] font-medium text-[#245F73]">For</th>
             </tr>
           </thead>
           <tbody>
             @for (g of groupedDebts(); track g.fromName) {
-            <tr class="bg-[#6B8E23]/10 border-b border-[#6B8E23]">
-              <td colspan="3" class="px-4 py-2.5 text-[12px] font-semibold tracking-wide text-[#6B8E23] uppercase">
+            <tr class="bg-[#245F73]/10 border-b border-[#245F73]">
+              <td colspan="3" class="px-4 py-2.5 text-[12px] font-semibold tracking-wide text-[#245F73] uppercase">
                 {{ g.fromName }} owes &nbsp;<span class="font-normal text-slate-400 text-xs ml-2">· Total {{ g.totalOwed | number:'1.2-2' }}</span>
               </td>
             </tr>
             @for (d of g.debts; track d.expenseId) {
-            <tr class="border-b border-[#6B8E23] last:border-b-0 hover:bg-slate-50/50 transition-colors">
-              <td class="border-r border-[#6B8E23] px-4 py-2.5 text-[14px] text-slate-900">{{ d.toName }}</td>
-              <td class="border-r border-[#6B8E23] px-4 py-2.5 text-[14px] text-slate-900 text-right">{{ d.amount | number:'1.2-2' }}</td>
+            <tr class="border-b border-[#245F73] last:border-b-0 hover:bg-slate-50/50 transition-colors">
+              <td class="border-r border-[#245F73] px-4 py-2.5 text-[14px] text-slate-900">{{ d.toName }}</td>
+              <td class="border-r border-[#245F73] px-4 py-2.5 text-[14px] text-slate-900 text-right">{{ d.amount | number:'1.2-2' }}</td>
               <td class="px-4 py-2.5 text-[13px] text-slate-500 italic">{{ d.description }}</td>
             </tr>
             }
@@ -76,23 +76,23 @@
       }
 
       @if (pairwiseSettlements().length) {
-      <div class="border border-[#6B8E23] border-r bg-white p-0 shadow-sm mt-10">
-        <div class="bg-[#6B8E23] px-4 py-2">
+      <div class="border border-[#245F73] border-r bg-white p-0 shadow-sm mt-10">
+        <div class="bg-[#245F73] px-4 py-2">
           <h2 class="!m-0 text-[14px] font-semibold text-white">Pairwise (before full netting)</h2>
         </div>
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-[#6B8E23] bg-slate-200/60">
-              <th class="border-r border-[#6B8E23] text-[13px] font-medium text-[#6B8E23]">From → To</th>
-              <th class="border-r border-[#6B8E23] text-[13px] font-medium text-[#6B8E23]">Amount</th>
-              <th class="text-[13px] font-medium text-[#6B8E23] text-right">Note</th>
+            <tr class="border-b border-[#245F73] bg-slate-200/60">
+              <th class="border-r border-[#245F73] text-[13px] font-medium text-[#245F73]">From → To</th>
+              <th class="border-r border-[#245F73] text-[13px] font-medium text-[#245F73]">Amount</th>
+              <th class="text-[13px] font-medium text-[#245F73] text-right">Note</th>
             </tr>
           </thead>
           <tbody>
             @for (p of pairwiseSettlements(); track p.fromName + p.toName) {
-            <tr class="border-b border-[#6B8E23] last:border-b-0">
-              <td class="border-r border-[#6B8E23] px-4 py-2.5 text-[14px] text-slate-900">{{ p.fromName }} → {{ p.toName }}</td>
-              <td class="border-r border-[#6B8E23] px-4 py-2.5 text-[14px] text-slate-900 text-right font-bold">{{ p.amount | number:'1.2-2' }}</td>
+            <tr class="border-b border-[#245F73] last:border-b-0">
+              <td class="border-r border-[#245F73] px-4 py-2.5 text-[14px] text-slate-900">{{ p.fromName }} → {{ p.toName }}</td>
+              <td class="border-r border-[#245F73] px-4 py-2.5 text-[14px] text-slate-900 text-right font-bold">{{ p.amount | number:'1.2-2' }}</td>
               <td class="px-4 py-2.5 text-[12px] text-slate-500 italic text-right">Pairwise net</td>
             </tr>
             }
@@ -102,23 +102,23 @@
       }
 
       @if (settlements().length) {
-      <div class="border border-[#6B8E23] border-r bg-white p-0 shadow-sm mt-10">
-        <div class="bg-[#6B8E23] px-4 py-2">
+      <div class="border border-[#245F73] border-r bg-white p-0 shadow-sm mt-10">
+        <div class="bg-[#245F73] px-4 py-2">
           <h2 class="!m-0 text-[14px] font-semibold text-white">Settle up</h2>
         </div>
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-[#6B8E23] bg-slate-200/60">
-              <th class="border-r border-[#6B8E23] text-[13px] font-medium text-[#6B8E23]">From → To</th>
-              <th class="border-r border-[#6B8E23] text-[13px] font-medium text-[#6B8E23]">Amount</th>
-              <th class="text-[13px] font-medium text-[#6B8E23] text-right">Status</th>
+            <tr class="border-b border-[#245F73] bg-slate-200/60">
+              <th class="border-r border-[#245F73] text-[13px] font-medium text-[#245F73]">From → To</th>
+              <th class="border-r border-[#245F73] text-[13px] font-medium text-[#245F73]">Amount</th>
+              <th class="text-[13px] font-medium text-[#245F73] text-right">Status</th>
             </tr>
           </thead>
           <tbody>
             @for (s of settlements(); track s.fromName + s.toName) {
-            <tr class="border-b border-[#6B8E23] last:border-b-0">
-              <td class="border-r border-[#6B8E23] px-4 py-2.5 text-[14px] text-slate-900">{{ s.fromName }} → {{ s.toName }}</td>
-              <td class="border-r border-[#6B8E23] px-4 py-2.5 text-[14px] text-slate-900 text-right font-bold">{{ s.amount | number:'1.2-2' }}</td>
+            <tr class="border-b border-[#245F73] last:border-b-0">
+              <td class="border-r border-[#245F73] px-4 py-2.5 text-[14px] text-slate-900">{{ s.fromName }} → {{ s.toName }}</td>
+              <td class="border-r border-[#245F73] px-4 py-2.5 text-[14px] text-slate-900 text-right font-bold">{{ s.amount | number:'1.2-2' }}</td>
               <td class="px-4 py-2.5 text-[12px] text-green-600 font-semibold text-right">Pay</td>
             </tr>
             }
