@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { DatePipe } from '@angular/common';
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import {
@@ -41,7 +41,7 @@ import { GenericResponse } from '../../../backend/response/generic.response';
     FormsModule,
   ],
 })
-export class TripDetailPage implements OnInit {
+export class TripDetailPage {
   trip = signal<ETrip | null>(null);
   members = signal<ETripMember[]>([]);
   expenses = signal<EExpense[]>([]);
@@ -52,7 +52,7 @@ export class TripDetailPage implements OnInit {
     private navCtrl: NavController,
   ) {}
 
-  ngOnInit() {
+  ionViewWillEnter() {
     const id = Number(this.route.snapshot.queryParamMap.get('id'));
     if (id) {
       TripController.getTripDetail(id).then((res: GenericResponse<{ trip: ETrip | null; members: ETripMember[] }>) => {
